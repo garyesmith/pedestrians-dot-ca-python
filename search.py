@@ -11,6 +11,7 @@ fireBaseUrl = "https://api.firecrawl.dev/v2/search"
 
 supabaseUrl: str = os.environ.get("SUPABASE_URL")
 supabaseKey: str = os.environ.get("SUPABASE_KEY")
+firecrawlApiKey: str = os.environ.get("FIRECRAWL_API_KEY")
 
 # do firebase search
 def searchFirebase():
@@ -33,7 +34,7 @@ def searchFirebase():
         }
     }
     headers = {
-        "Authorization": "Bearer " + FIRECRAWL_API_KEY,
+        "Authorization": "Bearer " + firecrawlApiKey,
         "Content-Type": "application/json"
     }
     response = requests.post(fireBaseUrl, json=payload, headers=headers)
