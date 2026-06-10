@@ -57,11 +57,12 @@ searchResults=fireCrawlApp.search(
 # parse through search results and insert them
 articles=0
 for article in searchResults.news:
-    if insertRecord(article.title, article.url):
-        print(f"- Insertion of article '{article.title}' succeeded.")
-        articles+=1
-    else:
-        print(f"- Insertion of article '{article.title}' failed.")
+    if len(article.title)>0 and len(article.url)>0:
+        if insertRecord(article.title, article.url):
+            print(f"- Insertion of article '{article.title}' succeeded.")
+            articles+=1
+        else:
+            print(f"- Insertion of article '{article.title}' failed.")
 
 print(f"\nInserted {str(articles)} articles.")
 
