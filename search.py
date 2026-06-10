@@ -1,45 +1,16 @@
 import requests
 import os
-import json
 from supabase import create_client, Client
+from firecrawl import Firecrawl
 
 # for local dev only, fails silently in production
 from dotenv import load_dotenv
 load_dotenv()
 
-fireBaseUrl = "https://api.firecrawl.dev/v2/search"
-
+# get keys from env
 supabaseUrl: str = os.environ.get("SUPABASE_URL")
 supabaseKey: str = os.environ.get("SUPABASE_KEY")
 firecrawlApiKey: str = os.environ.get("FIRECRAWL_API_KEY")
-
-# do firebase search
-def searchFirebase():
-    payload = {
-        "query": "\"pedestrian\" or \"man struck\" or \"woman struck\" or \"hit and run\"",
-        "sources": [
-            "news"
-        ],
-        "includeDomains": ["cp24.com", "citynews.ca", "ctvnews.ca", "cbc.ca", "thestar.com", "chch.com", "ottawacitizen.com", "theglobeandmail.com", "canoe.com", "torontosun.com", "globalnews.ca", "globaltoronto.com", "omnitv.ca", "nationalpost.com", "yorkregion.com", "bramptonguardian.com", "sudbury.com"],
-        "categories": [],
-        "tbs": "qdr:d",
-        "limit": 20,
-        "country": "CA",
-        "location": "Ontario, Canada",
-        "scrapeOptions": {
-            "onlyMainContent": True,
-            "maxAge": 172800000,
-            "parsers": [],
-            "formats": []
-        }
-    }
-    headers = {
-        "Authorization": "Bearer " + firecrawlApiKey,
-        "Content-Type": "application/json"
-    }
-    response = requests.post(fireBaseUrl, json=payload, headers=headers)
-    return response.json()
-
 
 # insert single record into supabase
 def insertRecord(articleTitle, articleUrl):
@@ -71,16 +42,27 @@ def insertRecord(articleTitle, articleUrl):
 
 print("\nInitializing script...")
 
+# do the search
 print("\nSearching for articles...")
-searchResults=searchFirebase()
+fireCrawlApp = Firecrawl(api_key=firecrawlApiKey)
+searchResults=fireCrawlApp.search(  
+    "pedestrian", 
+    limit=20,
+    location="Ontario, Canada",
+    sources=["news"],
+    tbs="qdr:d", # past day only
+    include_domains=["cp24.com", "citynews.ca", "ctvnews.ca", "cbc.ca", "thestar.com", "chch.com", "ottawacitizen.com", "theglobeandmail.com", "canoe.com", "torontosun.com", "globalnews.ca", "globaltoronto.com", "omnitv.ca", "nationalpost.com", "yorkregion.com", "bramptonguardian.com", "sudbury.com", "windsorstar.com"]
+)
 
-searchData=searchResults['data']['news']
-
-print(f"\nFound {len(searchData)} articles:")
-for article in searchData:
-    if insertRecord(article['title'], article['url']):
-        print(f"- Insertion of article '{article['title']}' succeeded.")
+# parse through search results and insert them
+articles=0
+for article in searchResults.news:
+    if insertRecord(article.title, article.url):
+        print(f"- Insertion of article '{article.title}' succeeded.")
+        articles+=1
     else:
-        print(f"- Insertion of article '{article['title']}' failed.")
+        print(f"- Insertion of article '{article.title}' failed.")
+
+print(f"\nInserted {str(articles)} articles.")
 
 print("\nScript complete.")
