@@ -1,4 +1,3 @@
-import requests
 import os
 from supabase import create_client, Client
 from firecrawl import Firecrawl
@@ -42,28 +41,36 @@ def insertRecord(articleTitle, articleUrl):
 
 print("\nInitializing script...")
 
-# do the search
-print("\nSearching for articles...")
-fireCrawlApp = Firecrawl(api_key=firecrawlApiKey)
-searchResults=fireCrawlApp.search(  
-    "pedestrian", 
-    limit=20,
-    location="Ontario, Canada",
-    sources=["news"],
-    tbs="qdr:d", # past day only
-    include_domains=["cp24.com", "citynews.ca", "ctvnews.ca", "cbc.ca", "thestar.com", "chch.com", "ottawacitizen.com", "theglobeandmail.com", "canoe.com", "torontosun.com", "globalnews.ca", "globaltoronto.com", "omnitv.ca", "nationalpost.com", "yorkregion.com", "bramptonguardian.com", "sudbury.com", "windsorstar.com"]
-)
+# attempt the search
+print("\nExecuting Firecrawl search query...")
+try:
 
-# parse through search results and insert them
-articles=0
-for article in searchResults.news:
-    if len(article.title)>0 and len(article.url)>0:
-        if insertRecord(article.title, article.url):
-            print(f"- Insertion of article '{article.title}' succeeded.")
-            articles+=1
-        else:
-            print(f"- Insertion of article '{article.title}' failed.")
+    # make firecrawl API search call
+    fireCrawlApp = Firecrawl(api_key=firecrawlApiKey)
+    searchResults=fireCrawlApp.search(  
+        "pedestrian OR vehicle OR struck OR injured OR \"hit and run\"",
+        limit=25,
+        location="Ontario, Canada",
+        sources=["news"],
+        tbs="qdr:w", # past week only
+        include_domains=["cp24.com", "citynews.ca", "ctvnews.ca", "cbc.ca", "thestar.com", "chch.com", "ottawacitizen.com", "theglobeandmail.com", "canoe.com", "torontosun.com", "globalnews.ca", "globaltoronto.com", "omnitv.ca", "nationalpost.com", "yorkregion.com", "bramptonguardian.com", "sudbury.com", "windsorstar.com"]
+    )
 
-print(f"\nInserted {str(articles)} articles.")
+    # parse through search results and insert them
+    print(f"- Firecrawl query returned success status.")
+    articles=0
+    for article in searchResults.news:
+        if len(article.title)>0 and len(article.url)>0:
+            if insertRecord(article.title, article.url):
+                print(f"- Insertion of article '{article.title}' succeeded.")
+                articles+=1
+            else:
+                print(f"- Insertion of article '{article.title}' failed.")
+
+# handle any exceptions during Firecrawl search
+except Exception as e:
+    print(f"Firecrawl search failed with error: {e}")
+
+print(f"\nInserted {str(articles)} records into supabase collisions table.")
 
 print("\nScript complete.")
