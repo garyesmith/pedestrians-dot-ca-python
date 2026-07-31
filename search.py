@@ -31,8 +31,8 @@ def insertRecord(articleTitle, articleUrl):
                     "other_fatal": 0,
                     "occupants_injured": 0,
                     "occupants_fatal": 0,
-                    "hit_and_run": False,
-                    "under_influence": False
+                    "hit_and_run_reported": False,
+                    "under_influence_reported": False
                 },
                 on_conflict="url", 
                 ignore_duplicates=True
