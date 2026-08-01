@@ -64,7 +64,7 @@ try:
         country="Canada",
         #start_date="2026-01-01",            # Filters results after specific dae
         #end_date="2026-03-31",              # Filters results before specific date
-        time_range="month",                # Filters most recent week (comment out start_date and end_date)
+        time_range="week",                # Filters most recent week (comment out start_date and end_date)
         max_results=25,                     # Adjust based on how many results you need
         search_depth="advanced"                # Recommended for precise cross-referencing
     )
