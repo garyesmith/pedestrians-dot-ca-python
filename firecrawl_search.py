@@ -53,6 +53,7 @@ try:
         location="Ontario, Canada",
         sources=["news"],
         tbs="qdr:w", # past week only
+        #tbs="cdr:1,cd_min:01/01/2026,cd_max:05/20/2026",
         include_domains=["cp24.com", "citynews.ca", "ctvnews.ca", "cbc.ca", "thestar.com", "chch.com", "ottawacitizen.com", "theglobeandmail.com", "canoe.com", "torontosun.com", "globalnews.ca", "globaltoronto.com", "omnitv.ca", "nationalpost.com", "yorkregion.com", "bramptonguardian.com", "sudbury.com", "windsorstar.com"]
     )
 
