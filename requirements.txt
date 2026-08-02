@@ -4,3 +4,4 @@ supabase==2.31.0
 supabase-auth==2.31.0
 supabase-functions==2.31.0
 firecrawl==4.28.2
+tavily-python==0.7.27
