@@ -101,9 +101,9 @@ if len(nextPost.data)==1:
     location=location.replace(" at ", " and ")
 
     # get the date and do some date formatting
-    collision_date_raw=nextPost.data[0].get("collision_date")
+    collision_date_raw = nextPost.data[0].get("collision_date")
     collision_date_obj = datetime.strptime(collision_date_raw, "%Y-%m-%d")
-    collision_date_pretty = collision_date_obj.strftime("%B %d, %Y")
+    collision_date_pretty = f"{collision_date_obj:%B} {collision_date_obj.day}, {collision_date_obj:%Y}" # cross platform win/linux formatting without lead 0 on day
 
     # build content of the bluesky post depending on record type
     if category=="news":

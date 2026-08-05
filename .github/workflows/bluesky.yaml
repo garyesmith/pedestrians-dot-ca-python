@@ -11,10 +11,10 @@ jobs:
     
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v4 # Changed from v6 to a valid version
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5 # Changed from v6 to a valid version
+        uses: actions/setup-python@v6
         with:
           python-version: '3.13' # Simplified versioning for faster matching
           cache: 'pip'
