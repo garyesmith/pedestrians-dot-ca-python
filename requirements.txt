@@ -5,3 +5,5 @@ supabase-auth==2.31.0
 supabase-functions==2.31.0
 firecrawl==4.28.2
 tavily-python==0.7.27
+atproto==0.0.69
+linkpreview===0.12.1
