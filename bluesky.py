@@ -118,6 +118,8 @@ if len(nextPost.data)==1:
             post.append(" and ")
         if (peds_injured==1):
             post.append("1 pedestrian injured")
+        if (peds_fatal==0 and peds_injured==0):
+            post.append("Occurred")
         elif (peds_injured>1):
             post.append(f"{str(peds_fatal)} pedestrians injured")
         post.append(f" at {location} on {collision_date_pretty}")
