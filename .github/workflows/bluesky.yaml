@@ -2,7 +2,7 @@ name: Post Record on Bluesky
 
 on:
   schedule:
-    - cron: "4,18,33,48 * * * *"
+    - cron: "4,33 * * * *"
   workflow_dispatch: 
 
 jobs:
@@ -11,19 +11,20 @@ jobs:
     
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4 # Changed from v6 to a valid version
 
-       # init python environment
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5 # Changed from v6 to a valid version
         with:
-          python-version: '3.13.13'
+          python-version: '3.13' # Simplified versioning for faster matching
           cache: 'pip'
 
-      # install dependencies from requirements.txt
       - name: Install Dependencies
+        # Added --user and --disable-pip-version-check to skip permission logic and checks
         run: |
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f requirements.txt ]; then 
+            python -m pip install --user --disable-pip-version-check -r requirements.txt
+          fi
 
       # execute Firecrawl search script
       - name: Post on Bluesky
