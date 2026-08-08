@@ -22,7 +22,6 @@ def getNextUnpostedRecord():
     return (
         supabase.table("collisions")
         .select("*")
-        .eq("category","collision")
         .eq("status","approved")
         .eq("posted_on_bluesky", False)
         .order("collision_date", desc=False)
@@ -43,7 +42,13 @@ def markRecordPosted(record_id, post_uri):
 # builds the link preview card, including image, to pass into the bluesky post
 def buildLinkPreviewCard(client, post_url, post_title):
 
-    preview = link_preview(post_url)
+    try:
+        preview = link_preview(post_url)
+    except Exception as e:
+        print(f"Could not obtain link_preview for URL {post_url}")
+        print(f"Reason: {str(e)}")
+        print(f"Proceeding without a preview card.")
+        return None
 
     # Debug: Check if the library successfully parsed an image URL from the website
     print(f"Found image URL: {preview.image}")

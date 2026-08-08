@@ -2,7 +2,7 @@ name: Post Record on Bluesky
 
 on:
   schedule:
-    - cron: "4,33 * * * *"
+    - cron: "12 */2 * * *"
   workflow_dispatch: 
 
 jobs:
