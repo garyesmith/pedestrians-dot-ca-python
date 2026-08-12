@@ -47,7 +47,6 @@ def buildLinkPreviewCard(client, post_url, post_title):
     except Exception as e:
         print(f"Could not obtain link_preview for URL {post_url}")
         print(f"Reason: {str(e)}")
-        print(f"Proceeding without a preview card.")
         return None
 
     # Debug: Check if the library successfully parsed an image URL from the website
@@ -143,21 +142,22 @@ if len(nextPost.data)==1:
     # build the preview card object, including thumbnail image if available
     post_card=buildLinkPreviewCard(client, url, title)
 
-    try:
+    if (post_card is None):
+        print(f"No preview card available, skipping post.")
+    else:
+        try:
+            post = client.send_post(text=post_text, embed=post_card)
+            print(f"Bluesky posting SUCCESSFUL: {post.uri}")
 
-        # attempt to create the post
-        post = client.send_post(text=post_text, embed=post_card)
-        print(f"Bluesky posting SUCCESSFUL: {post.uri}")
+        except AtProtocolError as e: # catch other general bluesky errors
+            print(f"Bluesky posting FAILED: {e}")
 
-        # update the database record to mark this record as already posted
-        # so next time the script does not post it again
-        markRecordPosted(id, post.uri)
+        except Exception as e: # catch anything else
+            print(f"Bluesky posting FAILED: {e}")
 
-    except AtProtocolError as e: # catch other general bluesky errors
-        print(f"Bluesky posting FAILED: {e}")
-
-    except Exception as e: # catch anything else
-        print(f"Bluesky posting FAILED: {e}")
+    # update the database record to mark this record as already posted
+    # so next time the script does not post it again
+    markRecordPosted(id, post.uri)
 
 else:
     print(f"No new collision records available for posting.")
