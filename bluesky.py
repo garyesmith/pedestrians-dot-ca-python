@@ -144,20 +144,18 @@ if len(nextPost.data)==1:
 
     if (post_card is None):
         print(f"No preview card available, skipping post.")
+        markRecordPosted(id, "skipped")
     else:
         try:
             post = client.send_post(text=post_text, embed=post_card)
             print(f"Bluesky posting SUCCESSFUL: {post.uri}")
+            markRecordPosted(id, post.uri)
 
         except AtProtocolError as e: # catch other general bluesky errors
             print(f"Bluesky posting FAILED: {e}")
 
         except Exception as e: # catch anything else
             print(f"Bluesky posting FAILED: {e}")
-
-    # update the database record to mark this record as already posted
-    # so next time the script does not post it again
-    markRecordPosted(id, post.uri)
 
 else:
     print(f"No new collision records available for posting.")
