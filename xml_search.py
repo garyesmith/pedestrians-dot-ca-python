@@ -34,11 +34,16 @@ sitemap_urls = [
 
 KEYWORDS = [
     "pedestrian",
-    "collision",
     "hit-and-run",
     "hit-run",
     "man-struck", # will also match "woman-struck"
     "man-injured", # will also match "woman-injured"
+    "person-struck",
+    "person-injured",
+    "strucky-by-",
+    "-hit-by",
+    "road-safety",
+    "vision_zero"
 ]
 
 HEADERS = {

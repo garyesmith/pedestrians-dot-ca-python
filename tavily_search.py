@@ -53,19 +53,19 @@ try:
         "theglobeandmail.com", "canoe.com", "torontosun.com", 
         "globalnews.ca", "globaltoronto.com", "omnitv.ca", 
         "nationalpost.com", "yorkregion.com", "bramptonguardian.com", 
-        "sudbury.com", "windsorstar.com"
+        "sudbury.com", "windsorstar.com", "nugget.ca", "niagaranow.com","sootoday.com","barrietoday.com"
     ]
 
     searchResults = tavily_client.search(
-        query='"pedestrian" OR "collision" OR "hit and run"',
+        query='"pedestrian" OR "man struck" OR "woman struck" OR "hit-and-run" OR "hit and run" OR "road safety" OR "Vision Zero"',
         exact_match=True,
         topic="news",                       # Targets the Tavily News Agent
-        #include_domains=allowed_domains,    # Restricts search to your specific list
+        include_domains=allowed_domains,    # Restricts search to your specific list
         country="Canada",
         #start_date="2026-01-01",            # Filters results after specific dae
         #end_date="2026-03-31",              # Filters results before specific date
         time_range="week",                # Filters most recent week (comment out start_date and end_date)
-        max_results=25,                     # Adjust based on how many results you need
+        max_results=30,                     # Adjust based on how many results you need
         search_depth="advanced"                # Recommended for precise cross-referencing
     )
 

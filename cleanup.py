@@ -45,4 +45,45 @@ response = (
 
 print("\nTotal collisions rows remaining after cleanup: " + str(getTotalRows()))
 
+# set clearly non-pedestrian-related content to hidden
+terms = [
+    "shooting",
+    "stabbing",
+    "stabbed",
+    "assault",
+    "altercation",
+    "roster",
+    "blue-jays",
+    "leafs",
+    "earthquake",
+    "flight",
+    "airline",
+    "fire",
+    "injured-list",
+    "calgary",
+    "edmonton",
+    "vancouver",
+    "c-train",
+    "montreal",
+    "regina"
+]
+
+conditions = ",".join(
+    f"url.ilike.%{term}%"
+    for term in terms
+)
+
+try:
+    response = (
+        supabase
+        .table("collisions")
+        .update({"status": "hidden"})
+        .or_(conditions)
+        .execute()
+    )
+    print("Successfully hid unrelated topics.")
+
+except Exception as e:
+    print(f"Attempt to hide unrelated topics failed: {response.error}")
+
 print("\nScript completed.")

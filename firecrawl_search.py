@@ -48,13 +48,13 @@ try:
     # make firecrawl API search call
     fireCrawlApp = Firecrawl(api_key=firecrawlApiKey)
     searchResults=fireCrawlApp.search(  
-        "pedestrian OR vehicle OR struck OR injured OR \"hit and run\"",
-        limit=25,
+        "pedestrian OR pedestrians OR \"man struck\" OR \"woman struck\" OR \"hit and run\" OR \"hit-and-run\" OR \"hit by driver\" OR \"hit by truck\" OR \"road safety\" OR \"Vision Zero\"",
+        limit=30,
         location="Ontario, Canada",
         sources=["news"],
         tbs="qdr:w", # past week only
         #tbs="cdr:1,cd_min:01/01/2026,cd_max:05/20/2026",
-        include_domains=["cp24.com", "citynews.ca", "ctvnews.ca", "cbc.ca", "thestar.com", "chch.com", "ottawacitizen.com", "theglobeandmail.com", "canoe.com", "torontosun.com", "globalnews.ca", "globaltoronto.com", "omnitv.ca", "nationalpost.com", "yorkregion.com", "bramptonguardian.com", "sudbury.com", "windsorstar.com"]
+        include_domains=["cp24.com", "citynews.ca", "ctvnews.ca", "cbc.ca", "thestar.com", "chch.com", "ottawacitizen.com", "theglobeandmail.com", "canoe.com", "torontosun.com", "globalnews.ca", "globaltoronto.com", "omnitv.ca", "nationalpost.com", "yorkregion.com", "bramptonguardian.com", "sudbury.com", "windsorstar.com", "nugget.ca", "niagaranow.com","sootoday.com","barrietoday.com"]
     )
 
     # parse through search results and insert them
