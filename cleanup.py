@@ -68,6 +68,8 @@ terms = [
     "regina"
 ]
 
+# build list of ilike comparison using a "PostgREST filter expressions" like ?or=(age.lt.18,age.gt.21)
+# (see: https://docs.postgrest.org/en/v14/references/api/tables_views.html)
 conditions = ",".join(
     f"url.ilike.%{term}%"
     for term in terms

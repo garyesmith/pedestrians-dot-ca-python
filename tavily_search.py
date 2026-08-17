@@ -1,3 +1,9 @@
+
+
+print("Script disabled. Aborting.")
+import sys
+sys.exit()
+
 import os
 from supabase import create_client, Client
 from tavily import TavilyClient
