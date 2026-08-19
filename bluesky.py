@@ -6,6 +6,8 @@ from atproto import Client, models
 from atproto.exceptions import AtProtocolError, UnauthorizedError
 from linkpreview import link_preview
 from datetime import datetime
+from PIL import Image
+from io import BytesIO
 
 # for local dev only, fails silently in production
 from dotenv import load_dotenv
@@ -39,6 +41,47 @@ def markRecordPosted(record_id, post_uri):
         .execute()
     )
 
+def shrinkImage(image_bytes):
+    print("Image is too large. Compressing...")
+
+    image = Image.open(BytesIO(image_bytes))
+
+    # Convert to RGB for JPEG
+    if image.mode in ("RGBA", "P"):
+        image = image.convert("RGB")
+
+    # Resize if necessary
+    max_width = 1200
+    if image.width > max_width:
+        ratio = max_width / image.width
+        new_height = int(image.height * ratio)
+        image = image.resize((max_width, new_height), Image.LANCZOS)
+
+    # Compress until comfortably below the limit
+    quality = 85
+
+    while True:
+        output = BytesIO()
+        image.save(
+            output,
+            format="JPEG",
+            quality=quality,
+            optimize=True
+        )
+
+        if output.tell() <= 900_000:
+            image_bytes = output.getvalue()
+            break
+
+        quality -= 5
+
+        if quality < 30:
+            raise ValueError("Could not compress image below 900 KB")
+
+    print(f"Compressed image size: {len(image_bytes)} bytes")
+
+    return image_bytes
+
 # builds the link preview card, including image, to pass into the bluesky post
 def buildLinkPreviewCard(client, post_url, post_title):
 
@@ -59,7 +102,10 @@ def buildLinkPreviewCard(client, post_url, post_title):
             with urllib.request.urlopen(req, timeout=5) as response:
                 image_bytes = response.read()
                 print(f"Successfully downloaded image data. Size: {len(image_bytes)} bytes")
-                
+
+                if len(image_bytes) > 900_000:
+                    image_bytes = shrinkImage(image_bytes)
+
                 # Attempt to upload to Bluesky
                 upload_resp = client.upload_blob(image_bytes)
                 thumb_blob = upload_resp.blob

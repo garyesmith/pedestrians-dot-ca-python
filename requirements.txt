@@ -7,3 +7,4 @@ firecrawl==4.28.2
 tavily-python==0.7.27
 atproto==0.0.69
 linkpreview===0.12.1
+pillow===12.2.0
