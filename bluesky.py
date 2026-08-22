@@ -98,6 +98,7 @@ def buildLinkPreviewCard(client, post_url, post_title):
     thumb_blob = None
     if preview.image:
         try:
+            
             req = urllib.request.Request(preview.image, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=5) as response:
                 image_bytes = response.read()

@@ -33,10 +33,6 @@ def insertRecord(articleTitle, articleUrl):
                     "longitude": None,
                     "pedestrians_injured": 0,
                     "pedestrians_fatal": 0,
-                    "other_injured": 0,
-                    "other_fatal": 0,
-                    "occupants_injured": 0,
-                    "occupants_fatal": 0,
                     "hit_and_run_reported": False,
                     "under_influence_reported": False
                 },
