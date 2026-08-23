@@ -101,16 +101,26 @@ def buildLinkPreviewCard(client, post_url, post_title):
             
             req = urllib.request.Request(preview.image, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=5) as response:
+
+                content_type = response.headers.get("Content-Type", "").lower()
                 image_bytes = response.read()
-                print(f"Successfully downloaded image data. Size: {len(image_bytes)} bytes")
 
-                if len(image_bytes) > 900_000:
-                    image_bytes = shrinkImage(image_bytes)
+                # make sure the content type is actually a bitmap image
+                print(f"Image content type is: {content_type}")
+                if not content_type.startswith("image/") or content_type.startswith("image/svg"):
+                    print(f"Preview URL is not a bitmap image, it is type {content_type}.")
+                    print(f"Aborting preview card creation.")
+                else:
+                    print(f"Successfully downloaded image data. Size: {len(image_bytes)} bytes")
 
-                # Attempt to upload to Bluesky
-                upload_resp = client.upload_blob(image_bytes)
-                thumb_blob = upload_resp.blob
-                print("Successfully uploaded image blob to Bluesky.")
+                    # If the image size is too large, shrink it to stay under bluesky limit
+                    if len(image_bytes) > 900_000:
+                        image_bytes = shrinkImage(image_bytes)
+
+                    # Attempt to upload to Bluesky
+                    upload_resp = client.upload_blob(image_bytes)
+                    thumb_blob = upload_resp.blob
+                    print("Successfully uploaded image blob to Bluesky.")
                 
         except Exception as e:
             print(f"Failed to process card thumbnail for URL: {preview.image}")
