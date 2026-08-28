@@ -65,10 +65,16 @@ terms = [
     "vancouver",
     "c-train",
     "montreal",
+    "halifax",
     "regina",
-    "hit by pitch",
-    "hit by tariffs",
-    "hit by a pitch"
+    "hit-by-pitch",
+    "hit-by-injuries",
+    "hit-by-tariffs",
+    "hit-by-a pitch",
+    "hit-by-gunfire",
+    "struck-by-gunfire",
+    "struck-by-bullet",
+    "struck-by-injuries"
 ]
 
 # build list of ilike comparison using a "PostgREST filter expressions" like ?or=(age.lt.18,age.gt.21)

@@ -40,7 +40,9 @@ KEYWORDS = [
     "man-injured", # will also match "woman-injured"
     "person-struck",
     "person-injured",
-    "strucky-by-",
+    "struck-and-killed",
+    "struck-killed",
+    "struck-by-",
     "-hit-by",
     "road-safety",
     "vision_zero"

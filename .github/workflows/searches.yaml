@@ -48,6 +48,13 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: python xml_search.py
 
+      # execute CTV News internal search script
+      - name: Execute CTV News Search
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python ctvnews_search.py
+
       # execute cleanup script to delete hidden collision records older than 2 weeks
       - name: Cleanup old hidden collision records
         env:

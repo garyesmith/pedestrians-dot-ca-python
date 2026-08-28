@@ -157,9 +157,12 @@ if len(nextPost.data)==1:
     peds_injured=nextPost.data[0].get("pedestrians_injured")
     peds_fatal=nextPost.data[0].get("pedestrians_fatal")
 
-    # get the location value and do some formatting and cleanup
-    location=re.sub(r", on, canada", "", nextPost.data[0].get("location"), flags=re.IGNORECASE)
-    location=location.replace(" at ", " and ")
+    print(f"Title of the article is '{title}'")
+
+    # for collisions, get the location value and do some formatting and cleanup
+    if category=="collision":
+        location=re.sub(r", on, canada", "", nextPost.data[0].get("location"), flags=re.IGNORECASE)
+        location=location.replace(" at ", " and ")
 
     # get the date and do some date formatting
     collision_date_raw = nextPost.data[0].get("collision_date")
