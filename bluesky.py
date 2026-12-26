@@ -171,7 +171,7 @@ if len(nextPost.data)==1:
 
     # build content of the bluesky post depending on record type
     if category=="news":
-        post=f"{title}"
+        post=f""
     elif category=="collision":
         post.append("COLLISION: ")
         if (peds_fatal==1):
