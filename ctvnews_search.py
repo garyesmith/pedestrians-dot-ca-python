@@ -1,3 +1,11 @@
+""" 
+CTVNEWS_SEARCH.PY
+
+Searches CTV News URLs for new articles related to pedestrians; 
+when found, inserts a draft collision record.
+
+"""
+
 import requests
 import os
 import json

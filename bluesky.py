@@ -1,3 +1,12 @@
+""" 
+BLUESKY.PY
+
+Retrieve oldest approved collision table record that has not yet been posted on Bluesky, builds 
+a link preview card, and attempts to use the AT Protocol (atproto) to submit a post to the 
+pedestrians.ca Bluesky account
+
+"""
+
 import os
 import re
 import urllib.request

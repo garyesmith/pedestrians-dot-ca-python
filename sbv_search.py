@@ -1,4 +1,15 @@
 
+""" 
+SBV_SEARCH.PY
+
+Scans a struckbyvehicle.ca JSON data endpoint for new source articles; when found, inserts a draft collision record.
+
+Note: Struckbyvehicles.ca is an Ottawa-specific collision tracker operated by David Barrera. 
+      The GitHub repository for the project is at https://github.com/davidbb/struckbyvehicle
+      David has given permission for collision data in that application to be synced with this one. 
+
+"""
+
 import os
 import json
 import ijson
