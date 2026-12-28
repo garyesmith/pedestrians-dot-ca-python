@@ -1,4 +1,4 @@
-# Pedestrian.ca Python Scripts
+# Pedestrians.ca Python Scripts
 
 This repository contains Python scripts for the [Pedestrians.ca](https://www.pedestrians.ca/) collision tracker website. 
 
