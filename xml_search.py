@@ -1,3 +1,11 @@
+""" 
+FIRECRAWL_SEARCH.PY
+
+Searches a fixed list of XML/RSS news feeds (defined below) and extracts any pedestrian-related
+url matches, reformats them, and inserts them into the supbase 'collisions' table for moderation
+
+"""
+
 import requests
 import xml.etree.ElementTree as ET
 import re
@@ -5,18 +13,8 @@ from urllib.parse import urlparse, unquote
 import os
 from supabase import create_client, Client
 
-# searches a fixed list of XML/RSS news feeds (defined below) and extracts any pedestrian-related
-# url matches, reformats them, and inserts them into the supbase 'collisions' table for moderation
-
-# for local dev only, fails silently in production
-from dotenv import load_dotenv
-load_dotenv()
-
-# get keys from env
-supabaseUrl: str = os.environ.get("SUPABASE_URL")
-supabaseKey: str = os.environ.get("SUPABASE_KEY")
-
-sitemap_urls = [
+# --- Configuration ---------------------------------------------
+SITEMAP_URLS = [
     "https://rss.cbc.ca/lineup/topstories.xml",
     "https://rss.cbc.ca/lineup/canada.xml",
     "https://globalnews.ca/news-sitemap.xml",
@@ -31,7 +29,6 @@ sitemap_urls = [
     "https://www.thespec.com/tncms/sitemap/news.xml",
     "https://lfpress.com/sitemap.xml"
 ]
-
 KEYWORDS = [
     "pedestrian",
     "hit-and-run",
@@ -47,12 +44,20 @@ KEYWORDS = [
     "road-safety",
     "vision_zero"
 ]
-
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
     "Accept": "application/xml, text/xml, application/rss+xml, */*",
     "Accept-Encoding": "gzip, deflate, br",
 }
+# ---------------------------------------------------------------
+
+# for local dev only, fails silently in production
+from dotenv import load_dotenv
+load_dotenv()
+
+# get keys from env
+supabaseUrl: str = os.environ.get("SUPABASE_URL")
+supabaseKey: str = os.environ.get("SUPABASE_KEY")
 
 # insert single record into supabase
 def insertRecord(articleTitle, articleUrl):
@@ -243,7 +248,7 @@ print("\nInitializing script...\n")
 
 results = []
 
-for sitemap in sitemap_urls:
+for sitemap in SITEMAP_URLS:
     print(f"\nProcessing {sitemap}")
 
     results.extend(

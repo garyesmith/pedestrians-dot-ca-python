@@ -3,8 +3,8 @@ CLEANUP.PY
 
 Deletes all "hidden" status records older than 2 weeks from the collision table
 
-Note: we need to leave them there for a while so unwanted articles don't keep getting re-inserted
-      by the other search scripts -- url is a unique indexed field
+Note: They need to remain there for a while so unwanted articles don't keep getting re-inserted
+      by the content search scripts; url is a unique indexed field
 
 """
 
